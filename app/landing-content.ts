@@ -51,7 +51,7 @@ export const evidence = [
     note: 1,
   },
   {
-    figure: "절반 이하",
+    figure: "50% 이하",
     title: "약을 끊은 경우 대비 낮은 재발률",
     body: "CBT를 마친 사람의 재발률은 31%로, 약을 끊은 사람(76%)의 절반도 안 됐습니다.",
     note: 2,

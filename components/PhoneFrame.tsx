@@ -8,12 +8,10 @@ export function PhoneFrame({
   src,
   alt,
   className = "w-60 md:w-64",
-  preload = false,
 }: {
   src: StaticImageData;
   alt: string;
   className?: string;
-  preload?: boolean;
 }) {
   return (
     <div className={`@container relative shrink-0 ${className}`}>
@@ -23,8 +21,7 @@ export function PhoneFrame({
             <Image
               src={src}
               alt={alt}
-              sizes="272px"
-              preload={preload}
+              sizes="256px"
               className="h-auto w-full"
             />
             {/* 화면 위쪽 카메라 부분 */}

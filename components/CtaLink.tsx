@@ -9,7 +9,7 @@ export function CtaLink({ size = "lg" }: { size?: "sm" | "lg" }) {
       href="/apply"
       className={`inline-flex items-center justify-center rounded-xl bg-primary font-bold text-on-primary transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${sizeClass}`}
     >
-      사전 신청하기
+      앱 사전 신청
     </Link>
   );
 }

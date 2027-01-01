@@ -1,7 +1,6 @@
+import { CounselToTask } from "@/components/CounselToTask";
 import { CtaLink } from "@/components/CtaLink";
 import { PhoneFrame } from "@/components/PhoneFrame";
-import chatScreen from "@/public/screens/chat.png";
-import tasksScreen from "@/public/screens/tasks.png";
 import { StoreStatus } from "@/components/StoreStatus";
 import { TopBar } from "@/components/TopBar";
 import {
@@ -33,7 +32,7 @@ export default function Home() {
       <main>
         <section className="bg-glow px-5 pb-14 pt-10 [--glow-h:65%] [--glow-strength:42%] [--glow-w:95%] [--glow-x:50%] [--glow-y:30%] md:py-20 md:[--glow-h:65%] md:[--glow-w:55%] md:[--glow-x:26%] md:[--glow-y:50%]">
           <div className="mx-auto flex max-w-5xl flex-col items-center gap-7 md:flex-row md:justify-center md:gap-10 lg:gap-20">
-            <div className="flex flex-col items-center gap-6 text-center md:items-start md:text-left">
+            <div className="flex flex-col items-center gap-6 text-center md:w-80 md:shrink-0 md:items-start md:text-left">
               <h1 className="text-3xl font-extrabold leading-tight md:text-5xl">
                 작은 행동을 통한
                 <br />
@@ -47,19 +46,8 @@ export default function Home() {
               <StoreStatus />
             </div>
             {/* 휴대폰에서는 이미지가 글보다 위에 온다 */}
-            <div className="order-first flex items-start justify-center gap-2 md:order-none md:gap-3 lg:gap-5">
-              <PhoneFrame
-                src={chatScreen}
-                alt="AI 상담사와 채팅하는 화면"
-                className="w-[45vw] max-w-52 md:w-44 lg:w-68 lg:max-w-none"
-                preload
-              />
-              <PhoneFrame
-                src={tasksScreen}
-                alt="오늘의 작은 과제를 체크하는 화면"
-                className="w-[45vw] max-w-52 md:w-44 lg:w-68 lg:max-w-none"
-                preload
-              />
+            <div className="order-first flex w-full justify-center md:order-none md:w-auto md:flex-1">
+              <CounselToTask />
             </div>
           </div>
         </section>
@@ -122,7 +110,7 @@ export default function Home() {
         <section className={`${fadeTintClass} px-5 py-24 md:py-32`}>
           <div className="mx-auto max-w-5xl">
             <h2 className={`text-center ${headingClass}`}>
-              이미 검증된 CBT 인지치료 기법을 적용
+              검증된 CBT 인지치료 기법을 적용
             </h2>
             <ul className="mt-10 grid gap-4 md:grid-cols-3">
               {evidence.map((item) => (
