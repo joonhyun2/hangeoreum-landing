@@ -12,12 +12,24 @@ import {
 
 const headingClass = "text-balance text-2xl font-extrabold leading-snug md:text-4xl";
 
+// 위아래가 흰색으로 이어져서 옆 섹션과 경계가 생기지 않는 하늘색 배경
+const fadeTintClass =
+  "bg-linear-to-b from-background via-tint via-45% to-background";
+
+// 기능마다 빛의 중심을 조금씩 다르게 둔다. features와 순서가 같다.
+const featureGlowClasses = [
+  "[--glow-x:28%] [--glow-y:34%] md:[--glow-x:27%] md:[--glow-y:42%]",
+  "[--glow-x:78%] [--glow-y:46%] md:[--glow-x:74%] md:[--glow-y:58%]",
+  "[--glow-x:42%] [--glow-y:60%] md:[--glow-x:40%] md:[--glow-y:62%]",
+  "[--glow-x:70%] [--glow-y:30%] md:[--glow-x:62%] md:[--glow-y:38%]",
+];
+
 export default function Home() {
   return (
     <>
       <TopBar />
       <main>
-        <section className="bg-glow px-5 py-14 [--glow-h:65%] [--glow-strength:42%] [--glow-w:95%] [--glow-x:50%] [--glow-y:30%] md:py-20 md:[--glow-h:65%] md:[--glow-w:55%] md:[--glow-x:26%] md:[--glow-y:50%]">
+        <section className="bg-glow px-5 pb-14 pt-10 [--glow-h:65%] [--glow-strength:42%] [--glow-w:95%] [--glow-x:50%] [--glow-y:30%] md:py-20 md:[--glow-h:65%] md:[--glow-w:55%] md:[--glow-x:26%] md:[--glow-y:50%]">
           <div className="mx-auto flex max-w-5xl flex-col items-center gap-10 md:flex-row md:justify-between">
             <div className="flex flex-col items-center gap-6 text-center md:items-start md:text-left">
               <h1 className="text-3xl font-extrabold leading-tight md:text-5xl">
@@ -32,8 +44,12 @@ export default function Home() {
               <CtaLink />
               <StoreStatus />
             </div>
-            <div className="md:px-12">
-              <PhonePlaceholder label="앱 이미지 자리" />
+            {/* 휴대폰에서는 이미지가 글보다 위에 온다 */}
+            <div className="order-first md:order-none md:px-12">
+              <PhonePlaceholder
+                label="앱 이미지 자리"
+                widthClass="w-40 md:w-64"
+              />
             </div>
           </div>
         </section>
@@ -47,7 +63,7 @@ export default function Home() {
           </p>
         </section>
 
-        <section className="bg-tint px-5 py-16 md:py-24">
+        <section className={`${fadeTintClass} px-5 pb-28 pt-20 md:pb-40 md:pt-28`}>
           <div className="mx-auto max-w-4xl">
             <h2 className={`text-center ${headingClass}`}>
               한걸음, 이런 분께 추천해요.
@@ -56,7 +72,7 @@ export default function Home() {
               {recommendations.map((text) => (
                 <li
                   key={text}
-                  className="flex items-center gap-3 rounded-2xl bg-background p-5 font-semibold"
+                  className="flex items-center gap-3 rounded-2xl border border-line bg-background p-5 font-semibold"
                 >
                   <span
                     aria-hidden="true"
@@ -74,9 +90,7 @@ export default function Home() {
         {features.map((feature, index) => (
           <section
             key={feature.badge}
-            className={`bg-glow px-5 py-16 [--glow-h:58%] [--glow-strength:30%] [--glow-w:95%] [--glow-x:50%] [--glow-y:27%] md:py-24 md:[--glow-h:62%] md:[--glow-w:52%] md:[--glow-y:50%] ${
-              index % 2 === 0 ? "md:[--glow-x:32%]" : "md:[--glow-x:68%]"
-            }`}
+            className={`bg-glow px-5 py-16 [--glow-h:58%] [--glow-strength:22%] [--glow-w:95%] md:py-24 md:[--glow-h:62%] md:[--glow-w:52%] ${featureGlowClasses[index]}`}
           >
             <div
               className={`mx-auto flex max-w-4xl flex-col items-center gap-10 md:justify-between ${
@@ -95,7 +109,7 @@ export default function Home() {
           </section>
         ))}
 
-        <section className="bg-tint px-5 py-16 md:py-24">
+        <section className={`${fadeTintClass} px-5 py-24 md:py-32`}>
           <div className="mx-auto max-w-5xl">
             <h2 className={`text-center ${headingClass}`}>
               이미 검증된 CBT 인지치료 기법을 적용
@@ -104,7 +118,7 @@ export default function Home() {
               {evidence.map((item) => (
                 <li
                   key={item.figure}
-                  className="rounded-2xl bg-background p-6 text-center"
+                  className="rounded-2xl border border-line bg-background p-6 text-center"
                 >
                   <p className="text-3xl font-extrabold text-primary">
                     {item.figure}
