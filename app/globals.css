@@ -4,7 +4,7 @@
 :root {
   --background: #ffffff;
   --foreground: #1a2233;
-  --muted: #434e62;
+  --muted: var(--foreground);
   --primary: #2468e8;
   --on-primary: #ffffff;
   --tint: #eef8ff;
