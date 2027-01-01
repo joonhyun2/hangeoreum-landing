@@ -1,13 +1,23 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { ApplyForm } from "./ApplyForm";
 
-// 3단위에서 신청 폼으로 바꾼다.
+export const metadata: Metadata = { title: "사전 신청 | 한걸음" };
+
 export default function ApplyPage() {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-4 px-5 text-center">
-      <h1 className="text-2xl font-extrabold">신청 페이지 준비 중이에요</h1>
-      <Link href="/" className="text-muted underline">
-        처음으로 돌아가기
-      </Link>
-    </main>
+    <>
+      <header className="border-b border-line bg-background">
+        <div className="mx-auto flex h-16 max-w-5xl items-center px-5">
+          <Link href="/" className="text-xl font-extrabold">
+            한걸음
+          </Link>
+        </div>
+      </header>
+      <main className="mx-auto w-full max-w-lg flex-1 px-5 py-10">
+        <h1 className="mb-8 text-2xl font-extrabold">앱 사전 신청</h1>
+        <ApplyForm />
+      </main>
+    </>
   );
 }
