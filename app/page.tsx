@@ -1,5 +1,6 @@
 import { CounselToTask } from "@/components/CounselToTask";
 import { CtaLink } from "@/components/CtaLink";
+import { LandingView } from "@/components/LandingView";
 import { PhoneFrame } from "@/components/PhoneFrame";
 import { StoreStatus } from "@/components/StoreStatus";
 import { TopBar } from "@/components/TopBar";
@@ -28,6 +29,7 @@ const featureGlowClasses = [
 export default function Home() {
   return (
     <>
+      <LandingView />
       <TopBar />
       <main>
         <section className="bg-glow px-5 pb-14 pt-10 [--glow-h:65%] [--glow-strength:42%] [--glow-w:95%] [--glow-x:50%] [--glow-y:30%] md:py-20 md:[--glow-h:65%] md:[--glow-w:55%] md:[--glow-x:26%] md:[--glow-y:50%]">

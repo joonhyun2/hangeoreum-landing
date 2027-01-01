@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition, type FormEvent } from "react";
+import { trackSignupComplete } from "@/lib/analytics";
 import { OFFER_PRICE, REGULAR_PRICE } from "@/lib/offer";
 import { recallUtm } from "@/lib/utm";
 import { apply } from "./actions";
@@ -16,6 +17,7 @@ const choices = [
 const won = (price: number) => `월 ${price.toLocaleString("ko-KR")}원`;
 
 export function ApplyForm() {
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [answer, setAnswer] = useState("");
   const [message, setMessage] = useState("");
@@ -32,12 +34,24 @@ export function ApplyForm() {
     startTransition(async () => {
       try {
         const result = await apply({ email, answer, utm: recallUtm() });
-        if (result.ok) setDone(true);
-        else setMessage(result.message);
+        if (!result.ok) {
+          setMessage(result.message);
+          return;
+        }
+        trackSignupComplete(answer);
+        setDone(true);
       } catch {
         setMessage("연결이 불안정해요. 잠시 후 다시 시도해 주세요.");
       }
     });
+  }
+
+  // 화면을 옮겨도 입력값이 남으므로, 다시 들어왔을 때 처음 상태가 되게 비운다
+  function handleClose() {
+    setEmail("");
+    setAnswer("");
+    setDone(false);
+    router.push("/");
   }
 
   return (
@@ -123,14 +137,13 @@ export function ApplyForm() {
           </button>
         </div>
       </form>
-      {done && <DonePopup />}
+      {done && <DonePopup onClose={handleClose} />}
     </>
   );
 }
 
-function DonePopup() {
+function DonePopup({ onClose }: { onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const router = useRouter();
 
   useEffect(() => dialog.current?.showModal(), []);
 
@@ -138,7 +151,7 @@ function DonePopup() {
     <dialog
       ref={dialog}
       aria-labelledby="done-title"
-      onClose={() => router.push("/")}
+      onClose={onClose}
       className="m-auto w-[calc(100%-2.5rem)] max-w-sm rounded-3xl bg-background p-7 text-center text-foreground backdrop:bg-black/45"
     >
       <h2 id="done-title" className="text-xl font-extrabold">
