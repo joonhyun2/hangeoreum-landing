@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition, type FormEvent } from "react";
 import { OFFER_PRICE, REGULAR_PRICE } from "@/lib/offer";
@@ -105,7 +106,10 @@ export function ApplyForm() {
 
         <div>
           <p className="text-sm">
-            이메일과 선택한 답은 출시 안내와 할인 적용을 위해 저장해요.
+            이메일과 선택한 답은 출시 안내와 할인 적용을 위해 저장해요.{" "}
+            <Link href="/privacy" className="underline">
+              개인정보 처리방침
+            </Link>
           </p>
           <p role="alert" className="mt-3 text-sm font-bold text-[#c62828] empty:hidden">
             {message}
