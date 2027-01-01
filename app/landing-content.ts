@@ -1,3 +1,8 @@
+import chatScreen from "@/public/screens/chat.png";
+import progressScreen from "@/public/screens/progress.png";
+import reviewScreen from "@/public/screens/review.png";
+import tasksScreen from "@/public/screens/tasks.png";
+
 // 랜딩 문구. 원본은 docs/PRD.md의 "페이지 구성과 문구 초안"이다.
 
 export const recommendations = [
@@ -10,21 +15,29 @@ export const recommendations = [
 export const features = [
   {
     badge: "심리상담",
+    image: chatScreen,
+    imageAlt: "AI 상담사와 채팅으로 하루를 이야기하는 화면",
     title: "전문지식을 학습한 AI 상담사",
     body: "심리학, 인지치료 지식을 학습한 AI 상담사와 함께 내 마음을 차근차근 들여다봐요. 상담 후 보고서를 통해 스스로를 더 잘 이해해요.",
   },
   {
     badge: "CBT 치료",
+    image: tasksScreen,
+    imageAlt: "이번 주와 오늘의 작은 과제를 체크하는 화면",
     title: "맞춤형 과제 생성",
     body: "대화 내용을 바탕으로 나에게 맞는 작은 과제를 골라 줘요. 과제는 검증된 인지행동치료(CBT) 기법을 바탕으로 만들어져요. 할 일 목록처럼 하나씩 체크하며 부담 없이 실천할 수 있어요.",
   },
   {
     badge: "재상담",
+    image: reviewScreen,
+    imageAlt: "1주차 달성률을 보며 AI 상담사와 다시 이야기하는 화면",
     title: "수행 내용을 보며 재상담",
     body: "과제를 해 본 뒤 어땠는지 상담사와 다시 이야기해요. 잘 된 건 이어 가고, 어려웠던 건 더 작게 바꿔서 나에게 꼭 맞는 다음 과제를 정해요.",
   },
   {
     badge: "변화 기록",
+    image: progressScreen,
+    imageAlt: "5주 동안의 변화를 그래프로 보는 화면",
     title: "조금씩 달라진 나를 확인해요",
     body: "해 낸 과제와 전후 기분이 차곡차곡 쌓여요. 기록을 돌아보며 어제보다 한 걸음 나아간 나를 발견해요.",
   },

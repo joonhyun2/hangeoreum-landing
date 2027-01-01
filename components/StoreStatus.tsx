@@ -11,7 +11,7 @@ export function StoreStatus() {
         <circle cx="7.5" cy="14" r="1.1" fill="var(--background)" />
         <circle cx="16.5" cy="14" r="1.1" fill="var(--background)" />
       </svg>
-      <span>출시 전 사전 신청 중</span>
+      <span>사전 신청 중</span>
     </p>
   );
 }
