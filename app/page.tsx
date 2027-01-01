@@ -182,7 +182,7 @@ export default function Home() {
           <h2 className={headingClass}>
             작은 행동을 통한
             <br />
-            우울, 무기력 극복
+            <span className="text-primary">우울, 무기력 극복</span>
           </h2>
           <CtaLink />
           <StoreStatus />
