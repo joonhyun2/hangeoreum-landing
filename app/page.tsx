@@ -17,7 +17,7 @@ export default function Home() {
     <>
       <TopBar />
       <main>
-        <section className="bg-tint px-5 py-14 md:py-20">
+        <section className="bg-glow px-5 py-14 [--glow-h:65%] [--glow-strength:42%] [--glow-w:95%] [--glow-x:50%] [--glow-y:30%] md:py-20 md:[--glow-h:65%] md:[--glow-w:55%] md:[--glow-x:26%] md:[--glow-y:50%]">
           <div className="mx-auto flex max-w-5xl flex-col items-center gap-10 md:flex-row md:justify-between">
             <div className="flex flex-col items-center gap-6 text-center md:items-start md:text-left">
               <h1 className="text-3xl font-extrabold leading-tight md:text-5xl">
@@ -74,7 +74,9 @@ export default function Home() {
         {features.map((feature, index) => (
           <section
             key={feature.badge}
-            className="px-5 py-16 odd:bg-soft md:py-24"
+            className={`bg-glow px-5 py-16 [--glow-h:58%] [--glow-strength:30%] [--glow-w:95%] [--glow-x:50%] [--glow-y:27%] md:py-24 md:[--glow-h:62%] md:[--glow-w:52%] md:[--glow-y:50%] ${
+              index % 2 === 0 ? "md:[--glow-x:32%]" : "md:[--glow-x:68%]"
+            }`}
           >
             <div
               className={`mx-auto flex max-w-4xl flex-col items-center gap-10 md:justify-between ${
@@ -82,7 +84,7 @@ export default function Home() {
               }`}
             >
               <div className="flex max-w-md flex-col items-center gap-4 text-center md:items-start md:text-left">
-                <span className="rounded-full bg-tint px-3 py-1.5 text-sm font-semibold text-primary">
+                <span className="rounded-full border border-line bg-background px-3 py-1.5 text-sm font-semibold text-primary">
                   {feature.badge}
                 </span>
                 <h2 className={headingClass}>{feature.title}</h2>
@@ -152,7 +154,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="flex flex-col items-center gap-6 bg-tint px-5 py-16 text-center md:py-24">
+        <section className="flex flex-col items-center gap-6 bg-glow px-5 py-16 text-center [--glow-h:75%] [--glow-strength:42%] [--glow-w:95%] [--glow-x:50%] [--glow-y:50%] md:py-24 md:[--glow-w:60%]">
           <h2 className={headingClass}>
             작은 행동을 통한
             <br />

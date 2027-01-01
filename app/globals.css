@@ -1,15 +1,19 @@
 @import "tailwindcss";
 
-/* 색은 여기서만 바꾼다. 지금은 임시 무채색이다. */
+/* 색은 여기서만 바꾼다. 컨셉: 맑게 개는 새벽하늘 */
 :root {
   --background: #ffffff;
-  --foreground: #1c1c1e;
-  --muted: #5f6068;
-  --primary: #2f3037;
+  --foreground: #1a2233;
+  --muted: #434e62;
+  --primary: #2468e8;
   --on-primary: #ffffff;
-  --tint: #f0f0f3;
-  --soft: #fafafa;
-  --line: #dcdce1;
+  --tint: #eef8ff;
+  --soft: #f8fcff;
+  --line: #d5e5f2;
+
+  /* 번지는 빛은 이 두 색만 쓴다 */
+  --glow-sky: #8ce4fc;
+  --glow-blue: #a6d0ff;
 }
 
 @theme inline {
@@ -31,4 +35,36 @@ body {
   /* 한글이 단어 중간에서 줄바꿈되지 않게 한다 */
   word-break: keep-all;
   overflow-wrap: break-word;
+}
+
+/*
+ * 번지는 빛. blur 필터 대신 그라데이션을 써서 휴대폰에서도 가볍다.
+ * --glow-x, --glow-y: 중심. 글 위치에 맞춘다.
+ * --glow-w, --glow-h: 가로, 세로 반지름
+ * --glow-strength: 진하기
+ * 맨 위 겹은 섹션 위아래 끝을 배경색으로 덮어 경계선이 보이지 않게 한다.
+ */
+@utility bg-glow {
+  background-image:
+    linear-gradient(
+      var(--background),
+      transparent 12%,
+      transparent 86%,
+      var(--background)
+    ),
+    /* 색 사이의 38%는 중간 지점이다. 작을수록 가장자리가 부드럽게 사라진다 */
+    radial-gradient(
+      var(--glow-w) var(--glow-h) at calc(var(--glow-x) - 8%)
+        calc(var(--glow-y) - 4%),
+      color-mix(in srgb, var(--glow-sky) var(--glow-strength), transparent),
+      38%,
+      transparent
+    ),
+    radial-gradient(
+      var(--glow-w) var(--glow-h) at calc(var(--glow-x) + 12%)
+        calc(var(--glow-y) + 6%),
+      color-mix(in srgb, var(--glow-blue) var(--glow-strength), transparent),
+      38%,
+      transparent
+    );
 }
