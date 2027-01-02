@@ -87,7 +87,8 @@ export function ApplyForm() {
             <strong className="text-xl">{won(OFFER_PRICE)}</strong>
           </p>
           <p className="mt-1 text-sm">
-            구독권 할인은 앱 출시 후 결제 시 적용돼요.
+            구독권 할인은 앱 출시 후 결제 시 적용돼요. AI 토큰 비용, 서버 비용 등을
+            산정해서 계산된 비용이에요.
           </p>
           <div className="mt-4 flex flex-col gap-3">
             {choices.map((choice) => (
