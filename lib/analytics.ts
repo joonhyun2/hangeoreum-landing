@@ -1,6 +1,6 @@
 // 둘 다 공개돼도 되는 값이다. 비어 있으면 그 도구에는 아무것도 보내지 않는다.
 const GA_ID: string = "G-T178RGKRDG";
-const PIXEL_ID: string = "";
+const PIXEL_ID: string = "1881565713055274";
 
 type Fbq = {
   (...args: unknown[]): void;
