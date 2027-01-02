@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Logo } from "@/components/Logo";
 import { ApplyForm } from "./ApplyForm";
 
 export const metadata: Metadata = { title: "사전 신청 | 한걸음" };
@@ -9,9 +9,7 @@ export default function ApplyPage() {
     <>
       <header className="border-b border-line bg-background">
         <div className="mx-auto flex h-16 max-w-5xl items-center px-5">
-          <Link href="/" className="text-xl font-extrabold">
-            한걸음
-          </Link>
+          <Logo />
         </div>
       </header>
       <main className="mx-auto w-full max-w-lg flex-1 px-5 py-10">

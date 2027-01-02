@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import type { ReactNode } from "react";
+import { Logo } from "@/components/Logo";
 import { CONTACT_EMAIL, OPERATOR_NAME } from "@/lib/operator";
 
 export const metadata: Metadata = { title: "개인정보 처리방침 | 한걸음" };
@@ -47,9 +47,7 @@ export default function PrivacyPage() {
     <>
       <header className="border-b border-line bg-background">
         <div className="mx-auto flex h-16 max-w-5xl items-center px-5">
-          <Link href="/" className="text-xl font-extrabold">
-            한걸음
-          </Link>
+          <Logo />
         </div>
       </header>
       <main className="mx-auto w-full max-w-2xl flex-1 px-5 py-10">
